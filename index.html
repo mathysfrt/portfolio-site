@@ -742,7 +742,7 @@ function route(first){
  if(h.startsWith("projet/")){pi=SL.indexOf(h.slice(7));v=pi>=0?"projet":"book"}
  else if(h==="choix")v="choix";else if(h==="book"||h==="portfolio")v=h;
  else if(h in SEC){v=SEC[h]||(cur&&cur!=="choix"?cur:"portfolio")}
- else{let sv=null;try{sv=localStorage.getItem("mf-view")}catch(e){}v=first&&(sv==="book"||sv==="portfolio")?sv:(cur||"choix");if(!h&&first&&!sv)v="choix"}
+ else{v=first?"choix":(cur||"choix")}
  const el=h&&!h.startsWith("projet/")&&h!=="book"&&h!=="portfolio"&&h!=="choix"?document.getElementById(h):null;
  const key=v==="projet"?"projet/"+SL[pi]:v,changed=key!==curKey,from=curKey||"";
  if(changed){if(v==="projet")projPage(pi);show(v);if(v==="projet")document.title=P[pi].title+" — Book — Mathys FRUYT";curKey=key;scrollTo({top:0,behavior:"instant"})}
