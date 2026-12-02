@@ -185,7 +185,7 @@ main{padding-top:var(--hh)}
 .bt .lt{display:inline-block;will-change:transform}
 .bt .c{margin:clamp(14px,2.4vh,26px) auto 0;font:500 clamp(18px,2vw,28px)/1.25 var(--sans);letter-spacing:-.015em;opacity:0;max-width:30ch}
 .bc{position:absolute;z-index:2;width:clamp(140px,17vw,280px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);opacity:0;will-change:transform,opacity}
-.bc svg{width:100%;height:100%;display:block}
+.bc svg,.bc img{width:100%;height:100%;display:block;object-fit:cover}
 @media (max-width:640px){.bc{width:46vw;right:6%!important;left:auto!important;top:auto!important;bottom:104px!important}.bt .w{font-size:clamp(80px,24.5vw,150px)}}
 .bstory.still{height:auto;margin-top:0}
 .bstory.still .bpin{position:static;height:auto;overflow:visible;background:var(--bg);color:var(--fg);padding:calc(var(--hh) + 40px) 24px 20px}
@@ -270,6 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pp-t p{font:500 clamp(20px,2.2vw,30px)/1.3 var(--sans);letter-spacing:-.02em;margin-bottom:22px}.pp-t p+p{color:var(--mut);font-weight:400;font-size:clamp(17px,1.5vw,20px);line-height:1.6;letter-spacing:0}
 .pp-f{margin:0;border-top:1px solid var(--line)}.pp-f div{padding:16px 0;border-bottom:1px solid var(--line)}.pp-f dt{color:var(--mut);font:500 14px var(--sans);margin-bottom:6px}.pp-f dd{margin:0;font:600 17px/1.4 var(--sans)}
 .pp-f .ls{display:flex;flex-wrap:wrap;gap:10px}
+.pj .im img,.pp-v img,.pp-i img{width:100%;height:100%;display:block;object-fit:cover}.pj .im.real,.pj:nth-child(n) .im.real{aspect-ratio:1800/1150}.pp-v.real{aspect-ratio:1800/1150}
 .pp-x{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}.pp-i{aspect-ratio:4/3}
 .pp-n{display:flex;justify-content:space-between;gap:20px;padding:clamp(50px,7vw,100px) 0 0}
 .pp-n a{display:block;border-top:1px solid var(--line);padding-top:18px;flex:1}.pp-n a+a{text-align:right}
@@ -465,7 +466,7 @@ const C={
   projects:[
     {title:"Site Web Tombola Étudiante 2026",mark:"T",cat:["Web & UI"],tag:"Web & UI · BDE MMI",hue:215,meta:"Septembre 2026",img:"assets/images/projets/tombola_bde.png",pos:"50% 50%",
      summary:"Un site pour financer le week-end d’intégration.",detail:"Conception d’un site web dédié à une tombola organisée par le BDE MMI de Castres pour financer le week-end d’intégration des étudiants.",stack:["Site web","BDE MMI"],links:[["Visiter le site ↗","https://bdemmi.fr"]]},
-    {title:"Association « Les Lacs Tarn Sud » (ALTS)",mark:"A",cat:["Web & UI"],tag:"Web & UI · Pro",hue:160,meta:"Février 2026",img:"assets/images/logos/logo_alts_hd.png",contain:1,flat:1,bgc:"#fffef9",
+    {title:"Association « Les Lacs Tarn Sud » (ALTS)",mark:"A",cat:["Web & UI"],tag:"Web & UI · Pro",hue:160,meta:"Février 2026",img:"assets/images/projets/alts_visuel.jpg",pos:"50% 50%",vis:[["assets/images/projets/alts_visuel.jpg","Le site de l’association Les Lacs Tarn Sud, affiché sur ordinateur et sur téléphone"],["assets/images/projets/alts_visuel_2.jpg","Section « Exemples des paysages marqués par l’industrialisation » du site de l’association"],["assets/images/projets/alts_visuel_3.jpg","Trois écrans du site de l’association sur téléphone : paysages, situation des lacs, menace pour les lacs du Tarn Sud"]],
      summary:"Un site WordPress complet pour l’association.",detail:"Développement complet d’un site WordPress avec liaison au nom de domaine et hébergement. Création conjointe de chartes de communication mensuelles.",stack:["WordPress","Hébergement","Nom de domaine"],links:[["Visiter le site ↗","https://leslacstarnsud.com"]]},
     {title:"Site Web & Identité — Le Petit Plus",mark:"P",cat:["Web & UI","Logo"],tag:"Web & identité · Épicerie solidaire",hue:28,meta:"Septembre 2026",img:"assets/images/logos/logo_petit_plus_pomme.svg",contain:1,bgc:"#fff",pad:"20%",
      summary:"Un site vitrine et un nouveau logo.",detail:"Conception du site web vitrine et refonte de l’identité visuelle, avec la création d’un nouveau logo pour l’épicerie solidaire Le Petit Plus de l’IUT de Castres.",stack:["Site vitrine","Logo","Identité visuelle"]},
@@ -527,6 +528,7 @@ const lerp=(a,b,t)=>a+(b-a)*t,clamp=v=>Math.max(0,Math.min(1,v)),sm=t=>{t=clamp(
 const PAL=[["#f3cdbb","#e0674a","#6f2616"],["#cbd9f4","#3f63d6","#182866"],["#d9e9d1","#4f9b5b","#1b4527"],["#f6e5ad","#e2a823","#6e4a00"],["#e8d3f2","#9a55c8","#40175f"],["#cfeaee","#2c9aa8","#0d444d"],["#f2d3db","#d64a74","#621330"],["#dcdad5","#6e6b66","#1c1b19"],["#fcdcb6","#ee7a2b","#6f2b07"],["#c9e1ff","#1f78e0","#0a2a62"]];
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 let SYN=0;
+const pv=(p,i,v=0)=>p.vis&&p.vis[v]?`<img src="${p.vis[v][0]}" alt="${esc(p.vis[v][1])}" loading="lazy" decoding="async">`:synth(i,v);
 function synth(i,v=0){const[bg,mid,dk]=PAL[i%PAL.length],r=rng(i*977+31+v*131),id="sy"+(++SYN);
  const W=800,H=600,lt=bg;
  const defs=`<defs><radialGradient id="${id}a" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".18" stop-color="${lt}"/><stop offset=".6" stop-color="${mid}"/><stop offset="1" stop-color="${dk}"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${lt}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dk}"/></linearGradient><linearGradient id="${id}c" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="${dk}"/><stop offset="1" stop-color="${mid}"/></linearGradient><filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter></defs>`;
@@ -570,7 +572,7 @@ const SL=[];P.forEach((p,i)=>{let s=slug(p.title)||"projet",k=s,n=2;while(SL.inc
 $("#bkp").textContent=P.length+" projets : sites, identités, jeux et vidéo.";
 $("#flt").innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("");
 function drawBook(){const list=P.map((p,i)=>[p,i]).filter(([p])=>cat==="Tous"||p.cat.includes(cat));
- $("#pg").innerHTML=list.map(([p,i])=>`<a class="pj" role="listitem" href="#projet/${SL[i]}" aria-label="Ouvrir la page du projet : ${esc(p.title)}"><span class="im">${synth(i)}</span><span class="tx"><span><span class="nm">${esc(p.title)}</span><span class="sm">${esc(p.summary)}</span></span><span class="ct">${esc(p.cat[0])}${yr(p.meta)?" · "+yr(p.meta):""}</span></span></a>`).join("");
+ $("#pg").innerHTML=list.map(([p,i])=>`<a class="pj" role="listitem" href="#projet/${SL[i]}" aria-label="Ouvrir la page du projet : ${esc(p.title)}"><span class="im${p.vis?" real":""}">${pv(p,i)}</span><span class="tx"><span><span class="nm">${esc(p.title)}</span><span class="sm">${esc(p.summary)}</span></span><span class="ct">${esc(p.cat[0])}${yr(p.meta)?" · "+yr(p.meta):""}</span></span></a>`).join("");
  $$("#flt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat))}
 $("#flt").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;drawBook()}});
 drawBook();$("#gart").innerHTML=synth(1);
@@ -578,15 +580,15 @@ drawBook();$("#gart").innerHTML=synth(1);
 const BPH=[["Sites.","Web & UI"],["Logos.","Logo"],["Jeux.","Jeux"],["Vidéos.","Vidéo"]].map(([w,cat])=>{const idx=P.findIndex(p=>p.cat.includes(cat));const n=P.filter(p=>p.cat.includes(cat)).length;return{w,idx:idx<0?0:idx,c:n+(n>1?" projets à découvrir":" projet à découvrir")}});
 BPH.push({w:"Book.",idx:-1,c:P.length+" projets, en images",fin:1});
 const BPOS=[{right:"5%",bottom:"7%"},{left:"5%",top:"8%"},{right:"5%",top:"8%"},{left:"5%",bottom:"7%"}];
-$("#bpin").innerHTML=`<h1 class="sr">Book de Mathys Fruyt : sites, logos, jeux et vidéos</h1>${BPH.map((_,i)=>`<div class="bl"></div>`).join("")}${BPH.slice(0,4).map((p,i)=>`<div class="bc" aria-hidden="true" style="${Object.entries(BPOS[i]).map(([k,v])=>k+":"+v).join(";")}">${synth(p.idx)}</div>`).join("")}${BPH.map(p=>`<div class="bt${p.fin?" fin":""}"><p class="w" aria-label="${esc(p.w)}">${[...p.w].map(ch=>`<span class="lw" aria-hidden="true"><span class="lt">${ch===" "?"&nbsp;":esc(ch)}</span></span>`).join("")}</p><p class="c">${esc(p.c)}</p></div>`).join("")}`;
+$("#bpin").innerHTML=`<h1 class="sr">Book de Mathys Fruyt : sites, logos, jeux et vidéos</h1>${BPH.map((_,i)=>`<div class="bl"></div>`).join("")}${BPH.slice(0,4).map((p,i)=>`<div class="bc" aria-hidden="true" style="${Object.entries(BPOS[i]).map(([k,v])=>k+":"+v).join(";")}">${pv(P[p.idx],p.idx)}</div>`).join("")}${BPH.map(p=>`<div class="bt${p.fin?" fin":""}"><p class="w" aria-label="${esc(p.w)}">${[...p.w].map(ch=>`<span class="lw" aria-hidden="true"><span class="lt">${ch===" "?"&nbsp;":esc(ch)}</span></span>`).join("")}</p><p class="c">${esc(p.c)}</p></div>`).join("")}`;
 
 function projPage(i){const p=P[i],ni=(i+1)%P.length,pi=(i-1+P.length)%P.length;
  $("#v-projet").innerHTML=`<article><div class="wrap pp-h"><a class="back" href="#book">← Retour au Book</a><h1 tabindex="-1">${esc(p.title)}</h1><p class="pp-m">${esc(p.tag)}${p.meta?" · "+esc(p.meta):""}</p></div>
- <div class="wrap"><div class="pp-v">${synth(i)}</div></div>
+ <div class="wrap"><div class="pp-v${p.vis?" real":""}">${pv(p,i)}</div></div>
  <div class="wrap pp-g"><div class="pp-t"><h2>Le projet</h2><p>${esc(p.summary)}</p><p>${esc(p.detail)}</p></div>
   <dl class="pp-f"><div><dt>Catégorie</dt><dd>${p.cat.map(esc).join(", ")}</dd></div>${p.meta?`<div><dt>Période</dt><dd>${esc(p.meta)}</dd></div>`:""}${(p.stack||[]).length?`<div><dt>Compétences mises en œuvre</dt><dd>${p.stack.map(esc).join(" · ")}</dd></div>`:""}${(p.links||[]).length?`<div><dt>Liens</dt><dd class="ls">${p.links.map(([n,h],k)=>`<a class="btn${k?"":" solid"}" href="${h}"${ext(h)}>${esc(n.replace(" ↗",""))}</a>`).join("")}</dd></div>`:""}</dl></div>
- <div class="wrap pp-x"><div class="pp-i">${synth(i,1)}</div><div class="pp-i">${synth(i,2)}</div></div>
- <p class="note">Visuels de synthèse provisoires, en attendant les captures du projet.</p>
+ <div class="wrap pp-x"><div class="pp-i">${pv(p,i,1)}</div><div class="pp-i">${pv(p,i,2)}</div></div>
+ ${p.vis?"":`<p class="note">Visuels de synthèse provisoires, en attendant les captures du projet.</p>`}
  <div class="wrap pp-n"><a href="#projet/${SL[pi]}"><small>Projet précédent</small><span>${esc(P[pi].title)}</span></a><a href="#projet/${SL[ni]}"><small>Projet suivant</small><span>${esc(P[ni].title)}</span></a></div></article>`}
 
 /* ---------- couleur choisie ---------- */
