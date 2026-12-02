@@ -752,48 +752,58 @@ addEventListener("hashchange",()=>route(false));
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){try{localStorage.setItem("mf-view",a.dataset.go)}catch(_){}}
  const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")===location.hash){e.preventDefault();route(false)}});
 $("#totop").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduce()?"auto":"smooth"})});
-/* ---------- accroches : une étape par geste, même si on descend fort ---------- */
+/* ---------- défilement doux et plus lent + accroches étape par étape ---------- */
 (function(){
  const S=[{el:stEl,pin:pin,n:()=>its.length,view:()=>vp},{el:bS,pin:bP,n:()=>bT.length,view:()=>vb}];
- let busy=false,lock=false,lastW=0,acc=0,tm=0,ty=null,tAct=null;
+ const SPEED=.5,EASE=.075;
+ let cur=scrollY,tgt=scrollY,run=false,mine=scrollY,lock=false,lastT=0,lastAbs=0,acc=0,ty=null,tAct=false,tLock=0;
+ const off=()=>reduce()||root.dataset.motion==="off";
+ const maxY=()=>document.documentElement.scrollHeight-innerHeight;
  function zone(){
-  if(reduce())return null;
+  if(off())return null;
   for(const s of S){
    if(s.view().hidden||s.el.classList.contains("still"))continue;
-   const top=s.el.getBoundingClientRect().top+scrollY,span=s.el.offsetHeight-s.pin.offsetHeight,n=s.n(),st=[top];
+   const top=Math.round(s.el.getBoundingClientRect().top+scrollY),span=s.el.offsetHeight-s.pin.offsetHeight,n=s.n(),st=[top];
    for(let i=1;i<n;i++)st.push(Math.round(top+(i+.5)/n*span));
-   const exit=Math.round(top+s.el.offsetHeight);
-   return {st,exit,top}}
+   return {st,exit:Math.round(top+s.el.offsetHeight),top}}
   return null}
  const inZone=(z,y)=>z&&y>=z.top-2&&y<z.exit-2;
- function go(dir){
-  const z=zone(),y=scrollY;if(!z)return;
-  let t;
-  if(dir>0)t=z.st.find(v=>v>y+2);
-  else t=[...z.st].reverse().find(v=>v<y-2);
-  if(t==null)t=dir>0?z.exit:null;
-  if(t==null)return;
-  busy=true;lock=true;scrollTo({top:t,behavior:"smooth"});
-  clearTimeout(tm);tm=setTimeout(()=>{lock=false},900)}
+ const stepTarget=(z,y,dir)=>dir>0?(z.st.find(v=>v>y+2)??z.exit):([...z.st].reverse().find(v=>v<y-2)??null);
+ function loop(){
+  const d=tgt-cur;
+  if(Math.abs(d)<1.5){cur=tgt;mine=Math.round(cur);scrollTo({top:cur,behavior:"instant"});run=false;return}
+  cur+=d*EASE;mine=Math.round(cur);scrollTo({top:cur,behavior:"instant"});requestAnimationFrame(loop)}
+ function to(y){tgt=Math.max(0,Math.min(maxY(),y));if(!run){run=true;cur=scrollY;requestAnimationFrame(loop)}}
+ // si autre chose fait défiler la page (lien, retour en haut…), on se recale
+ addEventListener("scroll",()=>{if(!run&&Math.abs(scrollY-mine)>2){cur=tgt=mine=scrollY}},{passive:true});
+ addEventListener("hashchange",()=>{run=false;lock=false;acc=0;cur=tgt=mine=scrollY});
  addEventListener("wheel",e=>{
-  const z=zone();if(!inZone(z,scrollY)||e.ctrlKey)return;
-  e.preventDefault();const now=performance.now();
-  if(lock||now-lastW<220&&acc===0){lastW=now;return}
-  lastW=now;acc+=e.deltaY;
-  if(Math.abs(acc)>24){const d=Math.sign(acc);acc=0;go(d)}
-  else setTimeout(()=>{if(performance.now()-lastW>=200)acc=0},210)},{passive:false});
- addEventListener("touchstart",e=>{const z=zone();tAct=inZone(z,scrollY);ty=e.touches[0].clientY},{passive:true});
+  if(e.ctrlKey||off())return;
+  if(e.target.closest&&e.target.closest("textarea,select"))return;
+  let dy=e.deltaY;if(e.deltaMode===1)dy*=16;else if(e.deltaMode===2)dy*=innerHeight;
+  if(Math.abs(e.deltaX)>Math.abs(dy))return;
+  e.preventDefault();
+  const now=performance.now(),abs=Math.abs(dy),gap=now-lastT;lastT=now;
+  // après une étape, on ignore l'élan du même geste ; un nouveau geste repart
+  if(lock){if(Math.abs(tgt-(run?cur:scrollY))<10&&(gap>140||abs>lastAbs*1.15+2))lock=false;lastAbs=abs;if(lock)return}
+  lastAbs=abs;
+  const base=run?tgt:scrollY,z=zone();
+  if(inZone(z,base)){
+   acc+=dy;if(Math.abs(acc)<18)return;
+   const dir=Math.sign(acc);acc=0;const t=stepTarget(z,base,dir);
+   if(t==null){to(base+dy*SPEED);return}
+   lock=true;to(t);return}
+  acc=0;to(base+dy*SPEED)},{passive:false});
+ // tactile : la page défile normalement, sauf dans les accroches (une étape par glissement)
+ addEventListener("touchstart",e=>{tAct=inZone(zone(),scrollY);ty=e.touches[0].clientY},{passive:true});
  addEventListener("touchmove",e=>{if(tAct)e.preventDefault()},{passive:false});
- addEventListener("touchend",e=>{if(!tAct||ty==null)return;const dy=ty-(e.changedTouches[0]||{clientY:ty}).clientY;ty=null;if(!lock&&Math.abs(dy)>30)go(dy>0?1:-1)},{passive:true});
+ addEventListener("touchend",e=>{if(!tAct||ty==null)return;const dy=ty-(e.changedTouches[0]||{clientY:ty}).clientY;ty=null;tAct=false;
+  const z=zone();if(!z||Math.abs(dy)<30||performance.now()<tLock)return;const t=stepTarget(z,scrollY,dy>0?1:-1);if(t==null)return;tLock=performance.now()+500;to(t)},{passive:true});
+ // clavier : une étape par touche dans les accroches
  addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
   const k=e.key,d=k==="ArrowDown"||k==="PageDown"||(k===" "&&!e.shiftKey)?1:k==="ArrowUp"||k==="PageUp"||(k===" "&&e.shiftKey)?-1:0;
-  if(!d)return;const z=zone();if(!inZone(z,scrollY))return;e.preventDefault();if(!lock)go(d)});
- // filet de sécurité (barre de défilement…) : on se cale sur l’étape la plus proche
- function settle(){if(busy){busy=false;return}const z=zone(),y=scrollY;if(!inZone(z,y))return;
-  const all=[...z.st,z.exit],t=all.reduce((m,v)=>Math.abs(v-y)<Math.abs(m-y)?v:m);if(Math.abs(t-y)>2){busy=true;scrollTo({top:t,behavior:"smooth"})}}
- if("onscrollend" in window)addEventListener("scrollend",settle);
- else{let st2=0;addEventListener("scroll",()=>{clearTimeout(st2);st2=setTimeout(settle,180)},{passive:true})}
+  if(!d)return;const z=zone(),base=run?tgt:scrollY;if(!inZone(z,base))return;e.preventDefault();const t=stepTarget(z,base,d);if(t!=null)to(t)});
 })();
 let tk=false;const on=()=>{tk=false;upStory();upBook();lit();upEq();upWs();placeInd()};addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(on)}},{passive:true});addEventListener("resize",on);
 applyAccent();
