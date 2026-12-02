@@ -6,6 +6,7 @@
 <title>Mathys FRUYT — Développeur web &amp; graphiste</title>
 <meta name="description" content="Mathys FRUYT, développeur web, graphiste et créateur d’applications, étudiant en BUT MMI à Castres. À la recherche d’une alternance en 2026. Deux façons de me découvrir : le Book et le Portfolio.">
 <meta name="color-scheme" content="light dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16667 12500%22%3E%3Cstyle%3Epath%7Bfill:%23121212%7D%40media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23f3f0ea%7D%7D%3C/style%3E%3Cpath d=%22M8288.458,3591.343c56.7,-132.576 187.041,-218.526 331.233,-218.421c144.192,0.105 274.408,86.244 330.915,218.903c451.506,1103.491 1333.043,1986.273 2435.91,2439.301c132.576,56.7 218.526,187.041 218.421,331.233c-0.105,144.192 -86.244,274.408 -218.903,330.915c-1103.491,451.506 -1986.273,1333.043 -2439.301,2435.91c-56.7,132.576 -187.041,218.526 -331.233,218.421c-144.192,-0.105 -274.408,-86.244 -330.915,-218.903c-451.506,-1103.491 -1333.043,-1986.273 -2435.91,-2439.301c-132.576,-56.7 -218.526,-187.041 -218.421,-331.233c0.105,-144.192 86.244,-274.408 218.903,-330.915c1103.491,-451.506 1986.273,-1333.043 2439.301,-2435.91Zm4417.978,8275.369c-0.455,324.351 -255.477,591.213 -579.474,606.378c-361.836,16.165 -730.066,24.313 -1103.441,23.758c-5083.672,-7.565 -9208.57,-1625.875 -9205.615,-3611.614c1.463,-983.197 1014.607,-1873.306 2654.316,-2520.556c69.683,-28.019 149.23,1.766 183.374,68.662c34.143,66.895 11.597,148.789 -51.974,188.783c-764.36,450.596 -1207.632,986.008 -1208.487,1560.66c-2.396,1610.164 3469.557,2922.583 7748.426,2928.951c267.631,0.398 532.12,-4.322 792.815,-13.917c201.695,-7.515 397.753,67.435 543.001,207.58c145.248,140.145 227.157,333.399 226.857,535.234c0.228,8.716 0.216,17.412 0.203,26.082Zm-8108.984,-11012.795c0.455,-324.351 255.477,-591.213 579.474,-606.378c361.836,-16.165 730.066,-24.313 1103.441,-23.758c5083.672,7.565 9208.57,1625.875 9205.615,3611.614c-1.463,983.197 -1014.607,1873.306 -2654.316,2520.556c-69.683,28.019 -149.23,-1.766 -183.374,-68.662c-34.143,-66.895 -11.597,-148.789 51.974,-188.783c764.36,-450.596 1207.632,-986.008 1208.487,-1560.66c2.396,-1610.164 -3469.557,-2922.583 -7748.426,-2928.951c-267.631,-0.398 -532.12,4.322 -792.815,13.917c-201.695,7.515 -397.753,-67.435 -543.001,-207.58c-145.248,-140.145 -227.157,-333.399 -226.857,-535.234c-0.228,-8.716 -0.216,-17.412 -0.203,-26.082Z%22 fill-rule=%22evenodd%22/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f4f1ea;--fg:#121212;--mut:#66625a;--line:rgba(18,18,18,.17);--panel:#ebe6db;--acc:#1f4dff;--sans:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--w:min(1240px,100% - 48px);--hh:64px;--bh:64px;--acc:#2f5bff;--acc0:#2f5bff;color-scheme:light}
@@ -229,6 +230,11 @@ main{padding-top:var(--hh)}
 .side a{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
 .side a span{color:var(--mut);font-weight:500;font-size:15px;align-self:center;letter-spacing:0}
 .say{min-height:1.4em;color:var(--acc);font:600 15px var(--sans)}
+.cform .hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.cform label.ck{display:flex;align-items:flex-start;gap:12px;color:var(--fg);font:500 15px/1.45 var(--sans);cursor:pointer}
+.cform label.ck input{flex:none;width:22px;height:22px;margin:1px 0 0;padding:0;accent-color:var(--acc);border:0}
+.cform label.ck input:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.cform .pv{margin:-6px 0 0;color:var(--mut);font:400 13px/1.55 var(--sans)}
 @media (max-width:860px){.cform{grid-template-columns:1fr}.cform .r2{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--mut);font:500 14px var(--sans)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -424,10 +430,13 @@ dialog p{color:var(--mut)}
   <h2 class="cta-big">Parlons de votre projet.</h2>
   <div class="cform">
    <form id="form" novalidate>
-    <div class="r2"><label>Prénom<input name="prenom" required autocomplete="given-name"></label><label>Nom<input name="nom" required autocomplete="family-name"></label></div>
-    <label>Adresse mail<input name="email" type="email" required autocomplete="email"></label>
-    <label>Objet<input name="_subject" required></label>
-    <label>Message<textarea name="message" required rows="4"></textarea></label>
+    <div class="r2"><label>Prénom<input name="prenom" required maxlength="60" autocomplete="given-name"></label><label>Nom<input name="nom" required maxlength="60" autocomplete="family-name"></label></div>
+    <label>Adresse mail<input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email"></label>
+    <label>Objet<input name="_subject" required maxlength="120"></label>
+    <label>Message<textarea name="message" required minlength="10" maxlength="3000" rows="4"></textarea></label>
+    <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+    <label class="ck"><input type="checkbox" name="consentement" value="Oui" required><span>J’accepte que mes informations soient utilisées pour répondre à ma demande.</span></label>
+    <p class="pv">Responsable : Mathys Fruyt, Castres. Le prénom, le nom, l’adresse mail, l’objet et le message servent uniquement à vous répondre, sur la base de votre consentement. Ils sont envoyés par e-mail via le service Web3Forms, qui peut les traiter hors de l’Union européenne, et ne servent ni à de la prospection ni à de la revente. Ils sont conservés le temps de traiter votre demande. Vous pouvez demander l’accès, la correction ou la suppression de vos données en m’écrivant via ce formulaire. Ce site n’utilise aucun cookie de suivi.</p>
     <div><button class="btn solid" type="submit">Envoyer le message <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <p class="say" id="say" role="status"></p>
    </form>
@@ -675,10 +684,23 @@ function upWs(){if(vp.hidden)return;const rm=reduce();wsL.forEach(li=>{const r=l
 
 /* ---------- contact ---------- */
 $("#links").innerHTML=(C.contact.links||[]).map(([n,h])=>`<a href="${h}"${ext(h)}>${esc(n.split(" · ")[0])}<span>${esc(n.split(" · ")[1]||"")} ↗</span></a>`).join("");
-$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,say=m=>{$("#say").textContent=m};if(!f.checkValidity()){f.reportValidity();return}
- const b=$("button",f),d=new FormData(f),o=b.innerHTML;d.append("access_key",C.contact.key);d.append("subject",d.get("_subject")||"Nouveau contact");b.disabled=true;b.textContent="Envoi en cours…";
- try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d}),j=await r.json();if(r.ok||j.success){f.reset();say("Message envoyé, merci !")}else say(j.message||"Erreur lors de l’envoi.")}
- catch(_){say("Impossible de se connecter. Vérifiez votre connexion.")}finally{b.innerHTML=o;b.disabled=false}});
+const T0=Date.now(),LK="mf-last-send";
+$("#form").addEventListener("submit",async e=>{e.preventDefault();const f=e.target,say=(m,ok)=>{const s=$("#say");s.textContent=m;s.dataset.ok=ok?"1":"0"};
+ if(f.elements.botcheck&&f.elements.botcheck.checked){f.reset();say("Message envoyé, merci !",1);return}
+ ["prenom","nom","email","_subject","message"].forEach(n=>{f.elements[n].value=f.elements[n].value.trim()});
+ if(!f.checkValidity()){f.reportValidity();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.elements.email.value)){say("Cette adresse mail ne semble pas valide.");f.elements.email.focus();return}
+ if(Date.now()-T0<3000){say("Un instant, puis réessayez.");return}
+ let last=0;try{last=+localStorage.getItem(LK)||0}catch(_){}
+ if(Date.now()-last<60000){say("Votre message vient d’être envoyé. Patientez une minute avant d’en envoyer un autre.");return}
+ const b=$("button",f),d=new FormData(f),o=b.innerHTML,ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
+ d.delete("botcheck");d.append("access_key",C.contact.key);d.append("subject","Portfolio — "+d.get("_subject"));d.delete("_subject");d.append("from_name",d.get("prenom")+" "+d.get("nom"));d.append("consentement_date",new Date().toISOString());
+ b.disabled=true;b.textContent="Envoi en cours…";say("");
+ try{const r=await fetch("https://api.web3forms.com/submit",{method:"POST",body:d,headers:{Accept:"application/json"},signal:ac.signal,referrerPolicy:"strict-origin-when-cross-origin"}),j=await r.json();
+  if(j&&j.success){f.reset();try{localStorage.setItem(LK,String(Date.now()))}catch(_){}say("Message envoyé, merci ! Je vous réponds rapidement.",1)}
+  else say("L’envoi a échoué. Réessayez dans un instant.")}
+ catch(_){say("Impossible d’envoyer le message. Vérifiez votre connexion et réessayez.")}
+ finally{clearTimeout(to);b.innerHTML=o;b.disabled=false}});
 
 /* ---------- navigation : choix / Book / Portfolio ---------- */
 const gate=$("#gate"),bar=$("#bar"),main=$("#main"),vb=$("#v-book"),vp=$("#v-portfolio"),vj=$("#v-projet"),contact=$("#contact");
