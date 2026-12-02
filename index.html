@@ -70,7 +70,7 @@ main{padding-top:var(--hh)}
 /* ============ PORTFOLIO : accroche qui reste bloquée ============ */
 .story{position:relative;height:620vh;margin-top:calc(var(--bh)*-1);--hh:0px}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center;padding-top:var(--hh);background:var(--sb,var(--bg));color:var(--sf,var(--fg))}
-.disc{position:absolute;left:var(--dx,70%);top:var(--dy,60%);width:calc(var(--ds,48vmin)*1.22);height:calc(var(--ds,48vmin)*1.22);border-radius:50%;background:radial-gradient(circle closest-side,var(--dc,#1237d1) 76%,transparent 100%);transform:translate(-50%,-50%);will-change:transform,left,top}
+.disc{position:absolute;left:0;top:0;width:calc(100vmin*1.22);height:calc(100vmin*1.22);border-radius:50%;background:radial-gradient(circle closest-side,var(--dc,#1237d1) 76%,transparent 100%);transform-origin:0 0;transform:translate3d(60vw,40vh,0) scale(.5);will-change:transform;backface-visibility:hidden}
 .it{position:absolute;left:0;right:0;top:calc(50% + var(--hh)/2);padding:0 24px;opacity:0;will-change:transform,opacity}
 .it .t{font:700 clamp(80px,19vw,280px)/.88 var(--sans);letter-spacing:-.07em}
 .it .t,.it .t .fy{color:var(--sf)}
@@ -637,7 +637,7 @@ upStory=function(){const still=reduce();stEl.classList.toggle("still",still);if(
  let b=pal.b[0],f=pal.f[0],dc=cc[0],pos=POS[0].slice();
  for(let j=1;j<N;j++){const B=j/N,t=sm((p-(B-.05))/.1);b=mix(b,pal.b[j],t);f=mix(f,pal.f[j],t);dc=mix(dc,cc[j],t);pos=pos.map((v,k)=>lerp(v,POS[j][k],t))}
  pin.style.setProperty("--sb",b);pin.style.setProperty("--sf",f);pin.style.setProperty("--sa",fix(accRaw,[b,dc],3.3));
- disc.style.setProperty("--dc",dc);disc.style.setProperty("--dx",pos[0]+"%");disc.style.setProperty("--dy",(pos[1]+(p*8)).toFixed(1)+"%");disc.style.setProperty("--ds",pos[2]+"vmin");
+ disc.style.setProperty("--dc",dc);{const pw=pin.clientWidth,ph=pin.clientHeight,vm=Math.min(innerWidth,innerHeight)/100,sz=pos[2]*vm*1.22,sc=pos[2]/100,x=pos[0]/100*pw-sz/2,y=(pos[1]+p*8)/100*ph-sz/2;disc.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${sc.toFixed(4)})`}
  // la barre du haut ne revient qu'une fois la section dépassée
  const away=!vp.hidden&&r.bottom>innerHeight*.86;bar.classList.toggle("away",away);bar.inert=away};
 story=1;
@@ -752,13 +752,15 @@ addEventListener("hashchange",()=>route(false));
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){try{localStorage.setItem("mf-view",a.dataset.go)}catch(_){}}
  const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")===location.hash){e.preventDefault();route(false)}});
 $("#totop").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,behavior:reduce()?"auto":"smooth"})});
-/* ---------- défilement doux et plus lent + accroches étape par étape ---------- */
+/* ---------- défilement fluide + accroches étape par étape ---------- */
 (function(){
  const S=[{el:stEl,pin:pin,n:()=>its.length,view:()=>vp},{el:bS,pin:bP,n:()=>bT.length,view:()=>vb}];
- const SPEED=.5,EASE=.075;
- let cur=scrollY,tgt=scrollY,run=false,mine=scrollY,lock=false,lastT=0,lastAbs=0,acc=0,ty=null,tAct=false,tLock=0;
+ const SPEED=.65,K=9,STEPMS=720;
+ let cur=scrollY,tgt=scrollY,raf=0,last=0,mine=scrollY,anim=null,lock=false,lastT=0,lastAbs=0,acc=0,ty=null,tAct=false;
  const off=()=>reduce()||root.dataset.motion==="off";
  const maxY=()=>document.documentElement.scrollHeight-innerHeight;
+ const cl=y=>Math.max(0,Math.min(maxY(),y));
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  function zone(){
   if(off())return null;
   for(const s of S){
@@ -769,14 +771,19 @@ $("#totop").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,beha
   return null}
  const inZone=(z,y)=>z&&y>=z.top-2&&y<z.exit-2;
  const stepTarget=(z,y,dir)=>dir>0?(z.st.find(v=>v>y+2)??z.exit):([...z.st].reverse().find(v=>v<y-2)??null);
- function loop(){
-  const d=tgt-cur;
-  if(Math.abs(d)<1.5){cur=tgt;mine=Math.round(cur);scrollTo({top:cur,behavior:"instant"});run=false;return}
-  cur+=d*EASE;mine=Math.round(cur);scrollTo({top:cur,behavior:"instant"});requestAnimationFrame(loop)}
- function to(y){tgt=Math.max(0,Math.min(maxY(),y));if(!run){run=true;cur=scrollY;requestAnimationFrame(loop)}}
+ function frame(now){
+  raf=0;
+  if(anim){const t=Math.min(1,(now-anim.t0)/anim.d);cur=anim.from+(anim.to-anim.from)*ease(t);if(t>=1){cur=tgt=anim.to;anim=null}}
+  else{const dt=last?Math.min(50,now-last):16;cur+=(tgt-cur)*(1-Math.exp(-K*dt/1000));if(Math.abs(tgt-cur)<.4)cur=tgt}
+  last=now;mine=Math.round(cur);scrollTo({top:cur,behavior:"instant"});
+  if(anim||cur!==tgt)raf=requestAnimationFrame(frame);else last=0}
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ function to(y){if(anim){anim=null;cur=scrollY}if(!raf)cur=scrollY;tgt=cl(y);kick()}
+ function stepTo(y){cur=scrollY;anim={from:cur,to:cl(y),t0:performance.now(),d:STEPMS};tgt=anim.to;kick()}
+ const pos=()=>anim?anim.to:raf?tgt:scrollY;
  // si autre chose fait défiler la page (lien, retour en haut…), on se recale
- addEventListener("scroll",()=>{if(!run&&Math.abs(scrollY-mine)>2){cur=tgt=mine=scrollY}},{passive:true});
- addEventListener("hashchange",()=>{run=false;lock=false;acc=0;cur=tgt=mine=scrollY});
+ addEventListener("scroll",()=>{if(!raf&&Math.abs(scrollY-mine)>2){cur=tgt=mine=scrollY}},{passive:true});
+ addEventListener("hashchange",()=>{if(raf){cancelAnimationFrame(raf);raf=0}anim=null;lock=false;acc=0;last=0;cur=tgt=mine=scrollY});
  addEventListener("wheel",e=>{
   if(e.ctrlKey||off())return;
   if(e.target.closest&&e.target.closest("textarea,select"))return;
@@ -784,26 +791,26 @@ $("#totop").addEventListener("click",e=>{e.preventDefault();scrollTo({top:0,beha
   if(Math.abs(e.deltaX)>Math.abs(dy))return;
   e.preventDefault();
   const now=performance.now(),abs=Math.abs(dy),gap=now-lastT;lastT=now;
-  // après une étape, on ignore l'élan du même geste ; un nouveau geste repart
-  if(lock){if(Math.abs(tgt-(run?cur:scrollY))<10&&(gap>140||abs>lastAbs*1.15+2))lock=false;lastAbs=abs;if(lock)return}
+  // après une étape, on ignore l'élan du même geste ; un nouveau geste repart tout de suite
+  if(lock){if(!anim&&(gap>120||abs>lastAbs*1.2+2))lock=false;lastAbs=abs;if(lock)return}
   lastAbs=abs;
-  const base=run?tgt:scrollY,z=zone();
+  const base=pos(),z=zone();
   if(inZone(z,base)){
-   acc+=dy;if(Math.abs(acc)<18)return;
+   acc+=dy;if(Math.abs(acc)<12)return;
    const dir=Math.sign(acc);acc=0;const t=stepTarget(z,base,dir);
    if(t==null){to(base+dy*SPEED);return}
-   lock=true;to(t);return}
+   lock=true;stepTo(t);return}
   acc=0;to(base+dy*SPEED)},{passive:false});
- // tactile : la page défile normalement, sauf dans les accroches (une étape par glissement)
+ // tactile : défilement normal du téléphone, sauf dans les accroches (une étape par glissement)
  addEventListener("touchstart",e=>{tAct=inZone(zone(),scrollY);ty=e.touches[0].clientY},{passive:true});
  addEventListener("touchmove",e=>{if(tAct)e.preventDefault()},{passive:false});
  addEventListener("touchend",e=>{if(!tAct||ty==null)return;const dy=ty-(e.changedTouches[0]||{clientY:ty}).clientY;ty=null;tAct=false;
-  const z=zone();if(!z||Math.abs(dy)<30||performance.now()<tLock)return;const t=stepTarget(z,scrollY,dy>0?1:-1);if(t==null)return;tLock=performance.now()+500;to(t)},{passive:true});
+  if(anim||Math.abs(dy)<30)return;const z=zone(),t=z&&stepTarget(z,scrollY,dy>0?1:-1);if(t!=null)stepTo(t)},{passive:true});
  // clavier : une étape par touche dans les accroches
  addEventListener("keydown",e=>{
   if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;
   const k=e.key,d=k==="ArrowDown"||k==="PageDown"||(k===" "&&!e.shiftKey)?1:k==="ArrowUp"||k==="PageUp"||(k===" "&&e.shiftKey)?-1:0;
-  if(!d)return;const z=zone(),base=run?tgt:scrollY;if(!inZone(z,base))return;e.preventDefault();const t=stepTarget(z,base,d);if(t!=null)to(t)});
+  if(!d)return;const z=zone(),base=pos();if(!inZone(z,base))return;e.preventDefault();if(anim)return;const t=stepTarget(z,base,d);if(t!=null)stepTo(t)});
 })();
 let tk=false;const on=()=>{tk=false;upStory();upBook();lit();upEq();upWs();placeInd()};addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(on)}},{passive:true});addEventListener("resize",on);
 applyAccent();
