@@ -377,7 +377,6 @@ dialog p{color:var(--mut)}
   <div class="bk-h"><h2>Tous les projets</h2><p id="bkp"></p></div>
   <div class="flt" id="flt" role="group" aria-label="Filtrer les projets"></div>
   <div class="pg" id="pg" role="list"></div>
-  <p class="note">Visuels de synthèse provisoires, en attendant les captures de chaque projet.</p>
  </div>
 
  <!-- PAGE PROJET -->
@@ -499,7 +498,7 @@ const C={
     {title:"Création de mon logo personnel",mark:"MF",cat:["Identité & logo"],tag:"Identité · Perso",hue:230,meta:"Janvier 2026",
      summary:"Mon identité : un monogramme en étoile, construit sur une grille de cercles.",
      detail:"Création de mon logo personnel : une étoile à quatre branches entourée de deux arcs, construite sur une grille de cercles, puis déclinée en mockups (cadre, casquette, T-shirt, tote bag) et en icône d’application, en thème clair et en thème sombre. Il sera sûrement utilisé pour ma future auto-entreprise.",
-     stack:["Logo","Identité visuelle","Vectorisation"],links:[["Voir les explications (PDF)","assets/docs/Logo + explications FRUYT MATHYS.pdf"]],
+     stack:["Logo","Identité visuelle","Vectorisation"],
      vis:[["assets/images/book/logo-1.jpg","Mon logo personnel dans un cadre"],["assets/images/book/logo-2.jpg","Construction du logo sur une grille de cercles"],["assets/images/book/logo-3.jpg","Mon logo sur un T-shirt, une casquette et un tote bag"],["assets/images/book/logo-4.jpg","Mon logo en icône d’application : thème clair et deux versions sombres"]]}
   ],
   path:[
@@ -744,10 +743,11 @@ function route(first){
  else if(h in SEC){v=SEC[h]||(cur&&cur!=="choix"?cur:"portfolio")}
  else{let sv=null;try{sv=localStorage.getItem("mf-view")}catch(e){}v=first&&(sv==="book"||sv==="portfolio")?sv:(cur||"choix");if(!h&&first&&!sv)v="choix"}
  const el=h&&!h.startsWith("projet/")&&h!=="book"&&h!=="portfolio"&&h!=="choix"?document.getElementById(h):null;
- const key=v==="projet"?"projet/"+SL[pi]:v,changed=key!==curKey;
+ const key=v==="projet"?"projet/"+SL[pi]:v,changed=key!==curKey,from=curKey||"";
  if(changed){if(v==="projet")projPage(pi);show(v);if(v==="projet")document.title=P[pi].title+" — Book — Mathys FRUYT";curKey=key;scrollTo({top:0,behavior:"instant"})}
- requestAnimationFrame(()=>{if(el&&!el.closest("[hidden]"))el.scrollIntoView({behavior:changed||reduce()?"instant":"smooth"});else if(!el&&changed)scrollTo({top:0,behavior:"instant"});upStory();upBook();lit();upEq();upWs();
-  if(changed&&!first&&v!=="choix"){const hd=$("h1",v==="book"?vb:v==="portfolio"?vp:vj);if(hd){hd.setAttribute("tabindex","-1");hd.focus({preventScroll:true})}}})}
+ requestAnimationFrame(()=>{if(el&&!el.closest("[hidden]"))el.scrollIntoView({behavior:changed||reduce()?"instant":"smooth"});let bc=null;if(!el&&changed&&v==="book"&&from.startsWith("projet/"))bc=document.querySelector('#pg a[href="#'+from+'"]')||$("#pg");
+  if(el&&!el.closest("[hidden]")){}else if(bc)bc.scrollIntoView({block:"center",behavior:"instant"});else if(!el&&changed)scrollTo({top:0,behavior:"instant"});upStory();upBook();lit();upEq();upWs();
+  if(bc&&bc.matches("a")){bc.focus({preventScroll:true})}else if(changed&&!first&&v!=="choix"){const hd=$("h1",v==="book"?vb:v==="portfolio"?vp:vj);if(hd){hd.setAttribute("tabindex","-1");hd.focus({preventScroll:true})}}})}
 addEventListener("hashchange",()=>route(false));
 document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(a){try{localStorage.setItem("mf-view",a.dataset.go)}catch(_){}}
  const l=e.target.closest('a[href^="#"]');if(l&&l.getAttribute("href")===location.hash){e.preventDefault();route(false)}});
