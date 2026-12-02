@@ -272,6 +272,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .pp-f .ls{display:flex;flex-wrap:wrap;gap:10px}
 .pj .im img,.pp-v img,.pp-i img{width:100%;height:100%;display:block;object-fit:cover}.pj .im.real,.pj:nth-child(n) .im.real{aspect-ratio:1800/1150}.pp-v.real{aspect-ratio:1800/1150}
 .pp-x.one{grid-template-columns:minmax(0,680px);justify-content:center}
+.pp-x:not(.one) .pp-i:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:2/1}
 .pp-x{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,24px)}.pp-i{aspect-ratio:4/3}
 .pp-n{display:flex;justify-content:space-between;gap:20px;padding:clamp(50px,7vw,100px) 0 0}
 .pp-n a{display:block;border-top:1px solid var(--line);padding-top:18px;flex:1}.pp-n a+a{text-align:right}
@@ -477,9 +478,9 @@ const C={
      vis:[["assets/images/book/salon-1.jpg","Badge staff et marque-pages du Salon du livre 2026"],["assets/images/book/salon-2.jpg","Les deux faces du marque-page : « Encore quelques pages… » et « Il est temps de faire une pause »"],["assets/images/book/salon-3.jpg","Badge staff du Salon du livre, Les Encres Tarnais, MMI PROD"]]},
     {title:"Mon écosystème d’applications",mark:"APP",cat:["Applications"],tag:"Applications · Perso",hue:260,meta:"2026",
      summary:"Des apps conçues pour simplifier le quotidien, en un seul écosystème.",
-     detail:"Conception d’applications pour simplifier la vie de tous les jours : organisation, budget, cours, travail, liens et nutrition. Chaque app a son rôle, son icône et son interface, et l’ensemble forme un écosystème cohérent pensé dans le même design.",
+     detail:"Conception d’applications pour simplifier la vie de tous les jours : organisation, design, cours, budget, travail, liens et nutrition. Chaque app a son rôle, son icône et son interface, en thème clair comme en thème sombre, et l’ensemble forme un écosystème cohérent pensé dans le même design.",
      stack:["Applications iOS","Design d’interface","Icônes","Écosystème"],
-     vis:[["assets/images/book/apps-1.jpg","Les icônes de mon écosystème d’apps : agenda, cours, liens, nutrition, travail et budget"],["assets/images/book/apps-2.jpg","Les icônes des apps en version sombre"]]},
+     vis:[["assets/images/book/apps-1.jpg","Les icônes des 8 apps de mon écosystème, en thème clair"],["assets/images/book/apps-2.jpg","Les icônes des 8 apps de mon écosystème, en thème sombre"]]},
     {title:"Court-métrage — Projet universitaire",mark:"CM",cat:["Vidéo"],tag:"Vidéo · Études",hue:320,meta:"Mars 2026 · film en cours de montage",
      summary:"Un court-métrage dramatique réalisé en BUT MMI.",
      detail:"Réalisation d’un court-métrage dramatique dans le cadre des cours de BUT MMI. Le scénario retrace l’histoire d’une femme qui découvre l’infidélité de son petit ami et décide ensuite de se venger. Film en cours de montage.",
@@ -497,9 +498,9 @@ const C={
      vis:[["assets/images/book/kermesse-1.jpg","Kermesse des sciences sous les étoiles, école De La Salle, 2026"]]},
     {title:"Création de mon logo personnel",mark:"MF",cat:["Identité & logo"],tag:"Identité · Perso",hue:230,meta:"Janvier 2026",
      summary:"Mon identité : un monogramme en étoile, construit sur une grille de cercles.",
-     detail:"Création de mon logo personnel : une étoile à quatre branches entourée de deux arcs, construite sur une grille de cercles, puis déclinée en mockups (cadre, casquette, T-shirt, tote bag). Il sera sûrement utilisé pour ma future auto-entreprise.",
+     detail:"Création de mon logo personnel : une étoile à quatre branches entourée de deux arcs, construite sur une grille de cercles, puis déclinée en mockups (cadre, casquette, T-shirt, tote bag) et en icône d’application, en thème clair et en thème sombre. Il sera sûrement utilisé pour ma future auto-entreprise.",
      stack:["Logo","Identité visuelle","Vectorisation"],links:[["Voir les explications (PDF)","assets/docs/Logo + explications FRUYT MATHYS.pdf"]],
-     vis:[["assets/images/book/logo-1.jpg","Mon logo personnel dans un cadre"],["assets/images/book/logo-2.jpg","Construction du logo sur une grille de cercles"],["assets/images/book/logo-3.jpg","Mon logo sur un T-shirt, une casquette et un tote bag"]]}
+     vis:[["assets/images/book/logo-1.jpg","Mon logo personnel dans un cadre"],["assets/images/book/logo-2.jpg","Construction du logo sur une grille de cercles"],["assets/images/book/logo-3.jpg","Mon logo sur un T-shirt, une casquette et un tote bag"],["assets/images/book/logo-4.jpg","Mon logo en icône d’application : thème clair et deux versions sombres"]]}
   ],
   path:[
     {type:"exp",when:"Février 2026",title:"Stagiaire — ALTS, Viviers-lès-Lavaur",text:"Stage de 1re année de BUT MMI : création d’un site WordPress avec hébergement et liaison au nom de domaine, nouveau logo, flyer, carte de visite et réseaux sociaux, et gestion de la communication sur le mois."},
